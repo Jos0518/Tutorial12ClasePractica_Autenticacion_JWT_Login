@@ -14,6 +14,10 @@ var corsOptions ={
 
 app.use(cors(corsOptions));
 
+app.post("/api/pago/webhook", express.raw({type:"application/json"}),
+require("./app/controllers/pago.controller.js").webhook
+);
+
 app.use(bodyParser.json());
 
 app.use(bodyParser.urlencoded({extended: true}));
@@ -31,6 +35,8 @@ app.get("/", (req,res) =>{
 });
 
 require("./app/routes/cliente.routes")(app);
+require("./app/routes/auth.route")(app);
+require("./app/routes/pago.route")(app);
 // Si agregas más recursos (ej. tutorial), regístralos igual:
 // require("./app/routes/tutorial.route")(app);
 
